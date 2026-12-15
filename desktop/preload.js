@@ -1,0 +1,3 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('valleStorage',{getItem(k){const r=ipcRenderer.sendSync('vg:get',k);if(!r.ok)throw Error('Lectura rechazada');return r.value},setItem(k,v){const r=ipcRenderer.sendSync('vg:set',k,String(v));if(!r.ok)throw Error('No se pudo guardar')}});
+contextBridge.exposeInMainWorld('valleDesktop',{exit:()=>ipcRenderer.send('vg:exit')});
