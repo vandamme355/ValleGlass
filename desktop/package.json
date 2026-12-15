@@ -1,0 +1,33 @@
+{
+  "name": "valleglass-desktop",
+  "version": "2.0.0",
+  "description": "Gestión comercial LevelRise",
+  "author": "LevelRise",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "cl.levelrise.valleglass",
+    "productName": "ValleGlass",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "artifactName": "ValleGlass-Setup-${version}-${arch}.${ext}"
+  }
+}
